@@ -1,11 +1,11 @@
 package com.pluralsight;
 
 public enum RegularToppings {
-    LETTUCES,
+    LETTUCE,
     CILANTRO,
     ONIONS,
     TOMATOES,
-    JALPENOS,
+    JALAPENOS,
     RADISHES,
     PICO_DE_GALLO,
     GUACAMOLE,
