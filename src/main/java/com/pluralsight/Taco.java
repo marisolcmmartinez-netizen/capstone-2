@@ -44,8 +44,19 @@ public class Taco {
             chosenSauce.add(saucePicked);
         }
     }
-    public void  setCoveredInSalsaAndQueso(boolean covered){
+
+    public void setCoveredInSalsaAndQueso(boolean covered) {
         coveredInSalsaAndQueso = covered;
     }
 
+    private double getShellPrice(){
+        if (tacoSize == TacoSize.SINGLE){
+            return 3.50;
+        } else if (tacoSize == TacoSize.THREE_TACO_PLATE) {
+            return 5.00;
+        } else if (tacoSize == TacoSize.BURRITO){
+            return 8.50;
+        }
+        return 0;
+    }
 }
