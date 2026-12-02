@@ -23,5 +23,8 @@ public class Main {
 
         testOrder.addItem(testTaco);
         System.out.println("Full order total:  $" + testOrder.getTotal());
+
+        UserInterface tacoShop = new UserInterface();
+        tacoShop.homeScreen();
     }
 }
