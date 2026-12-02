@@ -13,14 +13,39 @@ public class Taco {
     private boolean wantsExtraCheese;
 
     private ArrayList<RegularToppings> freeToppings;
-    private ArrayList<SalsaType> chosenSauces;
+    private ArrayList<SalsaType> chosenSauce;
     private boolean coveredInSalsaAndQueso;
 
     public Taco(TacoSize tacoSize, ShellType shellChoice) {
         this.tacoSize = tacoSize;
         this.shellChoice = shellChoice;
         freeToppings = new ArrayList<>();
-        chosenSauces = new ArrayList<>();
+        chosenSauce = new ArrayList<>();
+    }
+
+    public void setMeat(MeatType meatPicked, boolean extra) {
+        chosenMeat = meatPicked;
+        wantsExtraMeat = extra;
+    }
+
+    public void setCheese(CheeseType cheesePicked, boolean extra) {
+        chosenCheese = cheesePicked;
+        wantsExtraCheese = extra;
+    }
+
+    public void addFreeToppings(RegularToppings toppingsPicked) {
+        if (!freeToppings.contains(toppingsPicked)) {
+            freeToppings.add(toppingsPicked);
+        }
+    }
+
+    public void addSauce(SalsaType saucePicked) {
+        if (!chosenSauce.contains(saucePicked)) {
+            chosenSauce.add(saucePicked);
+        }
+    }
+    public void  setCoveredInSalsaAndQueso(boolean covered){
+        coveredInSalsaAndQueso = covered;
     }
 
 }
