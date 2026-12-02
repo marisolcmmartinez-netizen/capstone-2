@@ -9,8 +9,8 @@ public class Taco implements OrderItem {
     private ArrayList<MeatType> chosenMeat;
     private ArrayList<MeatType> extraMeat;
 
-    private ArrayList<CheeseType>chosenCheese;
-    private ArrayList<CheeseType>extraCheese;
+    private ArrayList<CheeseType> chosenCheese;
+    private ArrayList<CheeseType> extraCheese;
 
 
     private ArrayList<RegularToppings> freeToppings;
@@ -42,7 +42,7 @@ public class Taco implements OrderItem {
             chosenCheese.add(cheesePicked);
         }
         if (wantsExtra && !extraCheese.contains(cheesePicked)) {
-            extraCheese.add(cheesePicked)
+            extraCheese.add(cheesePicked);
         }
     }
 
