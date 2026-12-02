@@ -49,14 +49,38 @@ public class Taco {
         coveredInSalsaAndQueso = covered;
     }
 
-    private double getShellPrice(){
-        if (tacoSize == TacoSize.SINGLE){
+    private double getShellPrice() {
+        if (tacoSize == TacoSize.SINGLE) {
             return 3.50;
         } else if (tacoSize == TacoSize.THREE_TACO_PLATE) {
             return 5.00;
-        } else if (tacoSize == TacoSize.BURRITO){
+        } else if (tacoSize == TacoSize.BURRITO) {
             return 8.50;
         }
         return 0;
+    }
+
+    private double getMeatPrice() {
+        if (chosenMeat == null) {
+            return 0;
+        }
+        double meatCost = 0;
+        if (tacoSize == TacoSize.SINGLE) {
+            meatCost = 1.00;
+            if (wantsExtraMeat) {
+                meatCost += 0.50;
+            }
+        } else if (tacoSize == TacoSize.THREE_TACO_PLATE) {
+            meatCost = 2.00;
+            if (wantsExtraMeat) {
+                meatCost += 1.00;
+            }
+        } else if (tacoSize == TacoSize.BURRITO) {
+            meatCost = 3.00;
+            if (wantsExtraMeat) {
+                meatCost += 1.50;
+            }
+        }
+        return meatCost;
     }
 }
