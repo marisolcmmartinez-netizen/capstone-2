@@ -9,8 +9,9 @@ public class Taco implements OrderItem {
     private ArrayList<MeatType> chosenMeat;
     private ArrayList<MeatType> extraMeat;
 
-    private CheeseType chosenCheese;
-    private boolean wantsExtraCheese;
+    private ArrayList<CheeseType>chosenCheese;
+    private ArrayList<CheeseType>extraCheese;
+
 
     private ArrayList<RegularToppings> freeToppings;
     private ArrayList<SalsaType> chosenSauce;
@@ -23,6 +24,8 @@ public class Taco implements OrderItem {
         chosenSauce = new ArrayList<>();
         chosenMeat = new ArrayList<>();
         extraMeat = new ArrayList<>();
+        chosenCheese = new ArrayList<>();
+        extraCheese = new ArrayList<>();
     }
 
     public void addMeat(MeatType meatPicked, boolean wantsExtra) {
@@ -34,9 +37,13 @@ public class Taco implements OrderItem {
         }
     }
 
-    public void setCheese(CheeseType cheesePicked, boolean extra) {
-        chosenCheese = cheesePicked;
-        wantsExtraCheese = extra;
+    public void addCheese(CheeseType cheesePicked, boolean wantsExtra) {
+        if (!chosenCheese.contains(cheesePicked)) {
+            chosenCheese.add(cheesePicked);
+        }
+        if (wantsExtra && !extraCheese.contains(cheesePicked)) {
+            extraCheese.add(cheesePicked)
+        }
     }
 
     public void addFreeToppings(RegularToppings toppingsPicked) {
@@ -83,27 +90,19 @@ public class Taco implements OrderItem {
     }
 
     private double getCheesePrice() {
-        if (chosenCheese == null) {
-            return 0;
-        }
-        double cheeseCost = 0;
+        double pricePerCheese = 0;
+        double pricePerExtra = 0;
         if (tacoSize == TacoSize.SINGLE) {
-            cheeseCost = 0.75;
-            if (wantsExtraCheese) {
-                cheeseCost += 0.30;
-            }
+            pricePerCheese = 0.75;
+            pricePerExtra = 0.30;
         } else if (tacoSize == TacoSize.THREE_TACO_PLATE) {
-            cheeseCost = 1.50;
-            if (wantsExtraCheese) {
-                cheeseCost += 0.60;
-            }
+            pricePerCheese = 1.50;
+            pricePerExtra = 0.60;
         } else if (tacoSize == TacoSize.BURRITO) {
-            cheeseCost = 2.25;
-            if (wantsExtraCheese) {
-                cheeseCost += 0.90;
-            }
+            pricePerCheese = 2.25;
+            pricePerExtra = 0.90;
         }
-        return cheeseCost;
+        return (chosenCheese.size() * pricePerCheese) + (extraCheese.size() * pricePerExtra);
     }
 
     public double getPrice() {
@@ -114,12 +113,8 @@ public class Taco implements OrderItem {
         String details = tacoSize + " - " + shellChoice;
         details += "\n Meats: " + chosenMeat;
         details += "\n Extra meat: " + extraMeat;
-        if (chosenCheese != null) {
-            details += "\n Cheese: " + chosenCheese;
-            if (wantsExtraCheese) {
-                details += " (extra)";
-            }
-        }
+        details += "\n Cheese: " + chosenCheese;
+        details += "\n Extra cheese: " + extraCheese;
         details += "\n Toppings: " + freeToppings;
         details += "\n Sauce: " + chosenSauce;
         if (coveredInSalsaAndQueso) {
