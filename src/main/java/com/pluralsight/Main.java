@@ -12,7 +12,7 @@ public class Main {
 
         Taco testTaco = new Taco(TacoSize.SINGLE, ShellType.CORN);
         testTaco.addMeat(MeatType.CARNITAS, true);
-        testTaco.setCheese(CheeseType.OAXACA, false);
+        testTaco.addCheese(CheeseType.OAXACA, false);
         testTaco.addFreeToppings(RegularToppings.ONIONS);
         testTaco.addFreeToppings(RegularToppings.ONIONS);
         testTaco.addSauce(SalsaType.VERDE);
