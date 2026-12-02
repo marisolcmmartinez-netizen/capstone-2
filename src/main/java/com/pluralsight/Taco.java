@@ -2,12 +2,12 @@ package com.pluralsight;
 
 import java.util.ArrayList;
 
-public class Taco {
+public class Taco implements OrderItem {
     private TacoSize tacoSize;
     private ShellType shellChoice;
 
-    private MeatType chosenMeat;
-    private boolean wantsExtraMeat;
+    private ArrayList<MeatType> chosenMeat;
+    private ArrayList<MeatType> extraMeat;
 
     private CheeseType chosenCheese;
     private boolean wantsExtraCheese;
@@ -21,11 +21,17 @@ public class Taco {
         this.shellChoice = shellChoice;
         freeToppings = new ArrayList<>();
         chosenSauce = new ArrayList<>();
+        chosenMeat = new ArrayList<>();
+        extraMeat = new ArrayList<>();
     }
 
-    public void setMeat(MeatType meatPicked, boolean extra) {
-        chosenMeat = meatPicked;
-        wantsExtraMeat = extra;
+    public void addMeat(MeatType meatPicked, boolean wantsExtra) {
+        if (!chosenMeat.contains(meatPicked)) {
+            chosenMeat.add(meatPicked);
+        }
+        if (wantsExtra && !extraMeat.contains(meatPicked)) {
+            extraMeat.add(meatPicked);
+        }
     }
 
     public void setCheese(CheeseType cheesePicked, boolean extra) {
@@ -61,30 +67,22 @@ public class Taco {
     }
 
     private double getMeatPrice() {
-        if (chosenMeat == null) {
-            return 0;
-        }
-        double meatCost = 0;
+        double pricePerMeat = 0;
+        double pricePerExtra = 0;
         if (tacoSize == TacoSize.SINGLE) {
-            meatCost = 1.00;
-            if (wantsExtraMeat) {
-                meatCost += 0.50;
-            }
+            pricePerMeat = 1.00;
+            pricePerExtra = 0.50;
         } else if (tacoSize == TacoSize.THREE_TACO_PLATE) {
-            meatCost = 2.00;
-            if (wantsExtraMeat) {
-                meatCost += 1.00;
-            }
+            pricePerMeat = 2.00;
+            pricePerExtra = 1.00;
         } else if (tacoSize == TacoSize.BURRITO) {
-            meatCost = 3.00;
-            if (wantsExtraMeat) {
-                meatCost += 1.50;
-            }
+            pricePerMeat = 3.00;
+            pricePerExtra = 1.50;
         }
-        return meatCost;
+        return (chosenMeat.size() * pricePerMeat) + (extraMeat.size() * pricePerExtra);
     }
 
-    public double getCheesePrice() {
+    private double getCheesePrice() {
         if (chosenCheese == null) {
             return 0;
         }
@@ -106,5 +104,27 @@ public class Taco {
             }
         }
         return cheeseCost;
+    }
+
+    public double getPrice() {
+        return getShellPrice() + getMeatPrice() + getCheesePrice();
+    }
+
+    public String getDescription() {
+        String details = tacoSize + " - " + shellChoice;
+        details += "\n Meats: " + chosenMeat;
+        details += "\n Extra meat: " + extraMeat;
+        if (chosenCheese != null) {
+            details += "\n Cheese: " + chosenCheese;
+            if (wantsExtraCheese) {
+                details += " (extra)";
+            }
+        }
+        details += "\n Toppings: " + freeToppings;
+        details += "\n Sauce: " + chosenSauce;
+        if (coveredInSalsaAndQueso) {
+            details += "\n Cover in salsa and queso";
+        }
+        return details;
     }
 }
