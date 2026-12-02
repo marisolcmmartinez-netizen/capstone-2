@@ -9,5 +9,19 @@ public class Main {
 
         testOrder.addItem(new ChipsAndSalsa(SalsaType.VERDE));
         System.out.println("with chips total: $" + testOrder.getTotal());
+
+        Taco testTaco = new Taco(TacoSize.SINGLE, ShellType.CORN);
+        testTaco.addMeat(MeatType.CARNITAS, true);
+        testTaco.setCheese(CheeseType.OAXACA, false);
+        testTaco.addFreeToppings(RegularToppings.ONIONS);
+        testTaco.addFreeToppings(RegularToppings.ONIONS);
+        testTaco.addSauce(SalsaType.VERDE);
+        testTaco.setCoveredInSalsaAndQueso(true);
+
+        System.out.println(testTaco.getDescription());
+        System.out.println("Taco price:  $" + testTaco.getPrice());
+
+        testOrder.addItem(testTaco);
+        System.out.println("Full order total:  $" + testOrder.getTotal());
     }
 }
