@@ -83,4 +83,28 @@ public class Taco {
         }
         return meatCost;
     }
+
+    public double getCheesePrice() {
+        if (chosenCheese == null) {
+            return 0;
+        }
+        double cheeseCost = 0;
+        if (tacoSize == TacoSize.SINGLE) {
+            cheeseCost = 0.75;
+            if (wantsExtraCheese) {
+                cheeseCost += 0.30;
+            }
+        } else if (tacoSize == TacoSize.THREE_TACO_PLATE) {
+            cheeseCost = 1.50;
+            if (wantsExtraCheese) {
+                cheeseCost += 0.60;
+            }
+        } else if (tacoSize == TacoSize.BURRITO) {
+            cheeseCost = 2.25;
+            if (wantsExtraCheese) {
+                cheeseCost += 0.90;
+            }
+        }
+        return cheeseCost;
+    }
 }
