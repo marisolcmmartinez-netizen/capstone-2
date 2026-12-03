@@ -46,7 +46,7 @@ public class UserInterface {
 
             switch (orderChoice) {
                 case "1" -> {
-                    System.out.println("Add taco coming soon...");
+                   addTacoScreen(currentOrder);
                 }
                 case "2" -> {
                     addDrinkScreen(currentOrder);
@@ -147,5 +147,47 @@ public class UserInterface {
             return true;
         }
         return false;
+    }
+
+    public void addTacoScreen(Order currentOrder) {
+        System.out.println("\n====== Add Taco =====");
+        System.out.println("1) Single Taco ($3.50)");
+        System.out.println("2) 3 Taco Plate ($5.00)");
+        System.out.println("3) Burrito ($8.50)");
+        System.out.print("Choose a size: ");
+        String tacoSizeChoice = userInput.nextLine().trim();
+
+        TacoSize pickedTacoSize;
+        switch (tacoSizeChoice) {
+            case "1" -> pickedTacoSize = TacoSize.SINGLE;
+            case "2" -> pickedTacoSize = TacoSize.THREE_TACO_PLATE;
+            case "3" -> pickedTacoSize = TacoSize.BURRITO;
+            default -> {
+                System.out.println("Invalid size. Taco not added. ");
+                return;
+            }
+        }
+        System.out.println("\n1) Corn");
+        System.out.println("2) Flour");
+        System.out.println("3) Hard Shell");
+        System.out.println("4) Bowl");
+        System.out.print("Choose a shell: ");
+        String shellChoice = userInput.nextLine().trim();
+
+        ShellType pickedShell;
+        switch (tacoSizeChoice) {
+            case "1" -> pickedShell = ShellType.HARD_SHELL;
+            case "2" -> pickedShell = ShellType.FLOUR;
+            case "3" -> pickedShell = ShellType.HARD_SHELL;
+            case "4" -> pickedShell = ShellType.BOWL;
+            default -> {
+                System.out.println("Invalid shell. Taco not added. ");
+                return;
+            }
+        }
+        Taco newTaco = new Taco(pickedTacoSize, pickedShell);
+
+        currentOrder.addItem(newTaco);
+        System.out.println("Add taco - $ " + newTaco.getPrice());
     }
 }
