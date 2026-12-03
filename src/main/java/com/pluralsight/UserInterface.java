@@ -131,13 +131,15 @@ public class UserInterface {
         }
         System.out.println("\n=== Checkout ===");
         for (OrderItem currentItem : currentOrder.getItemsOnOrder()) {
-            System.out.printf("%s - $%.2f%n", currentItem.getDescription(), currentItem.getPrice());
+            System.out.printf("+ %s - $%.2f%n", currentItem.getDescription(), currentItem.getPrice());
         }
-        System.out.printf("TOTAL: $%.2f%n", currentOrder.getTotal());
+        System.out.println("-------------------------------------------------------------------------------------");
+        System.out.printf("                       TOTAL: $%.2f%n", currentOrder.getTotal());
+        System.out.println("-------------------------------------------------------------------------------------");
 
-        System.out.println("1) Confirm");
+        System.out.println("\n1) Confirm");
         System.out.println("0) Go Back");
-        System.out.println("1) Choose option: ");
+        System.out.print("Choose option: ");
         String checkoutChoice = userInput.nextLine().trim();
 
         if (checkoutChoice.equals("1")) {
