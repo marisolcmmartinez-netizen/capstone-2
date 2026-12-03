@@ -210,15 +210,115 @@ public class UserInterface {
                 default -> System.out.println("Invalid meat choice.");
             }
             if (pickedMeat != null) {
-                System.out.print("Extra " + pickedMeat + "? (y/n):");
-                String extraMeatAnswer = userInput.nextLine().trim();
-                boolean wantsExtraMeat = extraMeatAnswer.equalsIgnoreCase("y");
+                boolean wantsExtraMeat = askYesNo("Extra " + pickedMeat + "?");
                 newTaco.addMeat(pickedMeat, wantsExtraMeat);
                 System.out.println("Added " + pickedMeat);
             }
 
         }
+        boolean pickingCheese = true;
+        while (pickingCheese) {
+            System.out.println("\n1) Queso Fresco");
+            System.out.println("2) Oaxaca");
+            System.out.println("3) Cotija");
+            System.out.println("4) Cheddar");
+            System.out.println("0) Done with cheese");
+            System.out.print("Choose a cheese: ");
+            String cheeseChoice = userInput.nextLine().trim();
+
+            CheeseType pickedCheese = null;
+            switch (cheeseChoice) {
+                case "1" -> pickedCheese = CheeseType.QUESO_FRESCO;
+                case "2" -> pickedCheese = CheeseType.OAXACA;
+                case "3" -> pickedCheese = CheeseType.COTIJA;
+                case "4" -> pickedCheese = CheeseType.CHEDDAR;
+                case "0" -> pickingCheese = false;
+                default -> System.out.println("Invalid cheese choice.");
+            }
+            if (pickedCheese != null) {
+               boolean wantsExtraCheese = askYesNo("Extra " + pickedCheese + "?");
+                newTaco.addCheese(pickedCheese, wantsExtraCheese);
+                System.out.println("Added " + pickedCheese);
+            }
+        }
+
+        boolean pickingToppings = true;
+        while (pickingToppings) {
+            System.out.println("\n1) Lettuce");
+            System.out.println("2) Cilantro");
+            System.out.println("3) Onions");
+            System.out.println("4) Tomatoes");
+            System.out.println("5) Jalapenos");
+            System.out.println("6) Radish");
+            System.out.println("7) Pico de Gallo");
+            System.out.println("8) Guacamole");
+            System.out.println("9) Corn");
+            System.out.println("10) Lime Wedges");
+            System.out.println("11) Crema");
+            System.out.println("0) Done with toppings");
+            System.out.print("Choose toppings(free): ");
+            String toppingChoice = userInput.nextLine().trim();
+
+            RegularToppings pickedToppings = null;
+            switch (toppingChoice) {
+                case "1" -> pickedToppings = RegularToppings.LETTUCE;
+                case "2" -> pickedToppings = RegularToppings.CILANTRO;
+                case "3" -> pickedToppings = RegularToppings.ONIONS;
+                case "4" -> pickedToppings = RegularToppings.TOMATOES;
+                case "5" -> pickedToppings = RegularToppings.JALAPENOS;
+                case "6" -> pickedToppings = RegularToppings.RADISHES;
+                case "7" -> pickedToppings = RegularToppings.PICO_DE_GALLO;
+                case "8" -> pickedToppings = RegularToppings.GUACAMOLE;
+                case "9" -> pickedToppings = RegularToppings.CORN;
+                case "10" -> pickedToppings = RegularToppings.LIME_WEDGES;
+                case "11" -> pickedToppings = RegularToppings.CREMA;
+                case "0" -> pickingToppings = false;
+                default -> System.out.println("Invalid topping choice.");
+            }
+            if (pickedToppings != null) {
+                newTaco.addFreeToppings(pickedToppings);
+                System.out.println("Added " + pickedToppings);
+            }
+        }
+        boolean pickingSauce = true;
+        while (pickingSauce) {
+            System.out.println("\n1) Verde");
+            System.out.println("2) Roja");
+            System.out.println("3) Chipotle");
+            System.out.println("4) Habanero");
+            System.out.println("5) Extra Hot");
+            System.out.println("0) Done with sauce");
+            System.out.print("Choose a sauce: ");
+            String sauceChoice = userInput.nextLine().trim();
+
+            SalsaType pickedSauce = null;
+            switch (sauceChoice) {
+                case "1" -> pickedSauce = SalsaType.VERDE;
+                case "2" -> pickedSauce = SalsaType.ROJA;
+                case "3" -> pickedSauce = SalsaType.CHIPOTLE;
+                case "4" -> pickedSauce = SalsaType.HABANERO;
+                case "5" -> pickedSauce = SalsaType.EXTRA_HOT;
+                case "0" -> pickingSauce = false;
+                default -> System.out.println("Invalid sauce choice.");
+            }
+            if (pickedSauce != null) {
+                newTaco.addSauce(pickedSauce);
+                System.out.println("Added " + pickedSauce);
+            }
+        }
+
+        newTaco.setCoveredInSalsaAndQueso(askYesNo("\nCover in salsa and queso?"));
+
+
         currentOrder.addItem(newTaco);
         System.out.println("Add taco - $ " + newTaco.getPrice());
     }
+
+    public boolean askYesNo(String question) {
+        System.out.print( question+ " (y/n): ");
+        String yesNoAnswer = userInput.nextLine().trim();
+        return yesNoAnswer.equalsIgnoreCase("y");
+    }
+
+
 }
