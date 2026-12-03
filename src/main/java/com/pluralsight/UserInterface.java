@@ -93,4 +93,31 @@ public class UserInterface {
         currentOrder.addItem(newDrink);
         System.out.println("Added: " + newDrink.getDescription() + " - $" + newDrink.getPrice());
     }
+
+    public void addChipsScreen(Order currentOrder) {
+        System.out.println("\n=== Add Chips & Salsa ($1.50) === ");
+        System.out.println("1) Verde");
+        System.out.println("2) Roja");
+        System.out.println("3) Chipotle");
+        System.out.println("4) Habanero");
+        System.out.println("5) Extra Hot");
+        System.out.print("Choose a salsa: ");
+        String salsaChoice = userInput.nextLine().trim();
+
+        SalsaType pickedSalsa;
+        switch (salsaChoice) {
+            case "1" -> pickedSalsa = SalsaType.VERDE;
+            case "2" -> pickedSalsa = SalsaType.ROJA;
+            case "3" -> pickedSalsa = SalsaType.CHIPOTLE;
+            case "4" -> pickedSalsa = SalsaType.HABANERO;
+            case "5" -> pickedSalsa = SalsaType.EXTRA_HOT;
+            default -> {
+                System.out.println("Invalid salsa. Chips not added. ");
+                return;
+            }
+        }
+        ChipsAndSalsa newChips = new ChipsAndSalsa(pickedSalsa);
+        currentOrder.addItem(newChips);
+        System.out.println("Added: " + newChips.getDescription() + " - $" + newChips.getPrice());
+    }
 }
