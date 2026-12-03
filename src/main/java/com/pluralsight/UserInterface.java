@@ -46,7 +46,7 @@ public class UserInterface {
 
             switch (orderChoice) {
                 case "1" -> {
-                   addTacoScreen(currentOrder);
+                    addTacoScreen(currentOrder);
                 }
                 case "2" -> {
                     addDrinkScreen(currentOrder);
@@ -134,7 +134,7 @@ public class UserInterface {
             System.out.printf("+ %s - $%.2f%n", currentItem.getDescription(), currentItem.getPrice());
         }
         System.out.println("-------------------------------------------------------------------------------------");
-        System.out.printf("                       TOTAL: $%.2f%n", currentOrder.getTotal());
+        System.out.printf("                              TOTAL: $%.2f%n", currentOrder.getTotal());
         System.out.println("-------------------------------------------------------------------------------------");
 
         System.out.println("\n1) Confirm");
@@ -175,8 +175,8 @@ public class UserInterface {
         String shellChoice = userInput.nextLine().trim();
 
         ShellType pickedShell;
-        switch (tacoSizeChoice) {
-            case "1" -> pickedShell = ShellType.HARD_SHELL;
+        switch (shellChoice) {
+            case "1" -> pickedShell = ShellType.CORN;
             case "2" -> pickedShell = ShellType.FLOUR;
             case "3" -> pickedShell = ShellType.HARD_SHELL;
             case "4" -> pickedShell = ShellType.BOWL;
@@ -186,7 +186,38 @@ public class UserInterface {
             }
         }
         Taco newTaco = new Taco(pickedTacoSize, pickedShell);
+        boolean pickingMeat = true;
+        while (pickingMeat) {
+            System.out.println("\n1) Carne Asada");
+            System.out.println("2) Al Pastor");
+            System.out.println("3) Carnitas");
+            System.out.println("4) Pollo");
+            System.out.println("5) Chorizo");
+            System.out.println("6) Pescado");
+            System.out.println("0) Done with meat");
+            System.out.print("Choose a meat: ");
+            String meatChoice = userInput.nextLine().trim();
 
+            MeatType pickedMeat = null;
+            switch (meatChoice) {
+                case "1" -> pickedMeat = MeatType.CARNE_ASADA;
+                case "2" -> pickedMeat = MeatType.AL_PASTOR;
+                case "3" -> pickedMeat = MeatType.CARNITAS;
+                case "4" -> pickedMeat = MeatType.POLLO;
+                case "5" -> pickedMeat = MeatType.CHORIZO;
+                case "6" -> pickedMeat = MeatType.PESCADO;
+                case "0" -> pickingMeat = false;
+                default -> System.out.println("Invalid meat choice.");
+            }
+            if (pickedMeat != null) {
+                System.out.print("Extra " + pickedMeat + "? (y/n):");
+                String extraMeatAnswer = userInput.nextLine().trim();
+                boolean wantsExtraMeat = extraMeatAnswer.equalsIgnoreCase("y");
+                newTaco.addMeat(pickedMeat, wantsExtraMeat);
+                System.out.println("Added " + pickedMeat);
+            }
+
+        }
         currentOrder.addItem(newTaco);
         System.out.println("Add taco - $ " + newTaco.getPrice());
     }
