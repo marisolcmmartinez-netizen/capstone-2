@@ -55,7 +55,10 @@ public class UserInterface {
                     addChipsScreen(currentOrder);
                 }
                 case "4" -> {
-                    System.out.println("Checkout coming soon...");
+                    boolean confirmed = checkOutScreen(currentOrder);
+                    if (confirmed) {
+                        ordering = false;
+                    }
                 }
                 case "0" -> {
                     System.out.println("Order canceled.");
@@ -119,5 +122,28 @@ public class UserInterface {
         ChipsAndSalsa newChips = new ChipsAndSalsa(pickedSalsa);
         currentOrder.addItem(newChips);
         System.out.println("Added: " + newChips.getDescription() + " - $" + newChips.getPrice());
+    }
+
+    public boolean checkOutScreen(Order currentOrder) {
+        if (currentOrder.getItemsOnOrder().size() == 0) {
+            System.out.println("Your order is empty. Add something first.");
+            return false;
+        }
+        System.out.println("\n=== Checkout ===");
+        for (OrderItem currentItem : currentOrder.getItemsOnOrder()) {
+            System.out.printf("%s - $%.2f%n", currentItem.getDescription(), currentItem.getPrice());
+        }
+        System.out.printf("TOTAL: $%.2f%n", currentOrder.getTotal());
+
+        System.out.println("1) Confirm");
+        System.out.println("0) Go Back");
+        System.out.println("1) Choose option: ");
+        String checkoutChoice = userInput.nextLine().trim();
+
+        if (checkoutChoice.equals("1")) {
+            System.out.println("Order complete!");
+            return true;
+        }
+        return false;
     }
 }
