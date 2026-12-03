@@ -52,7 +52,7 @@ public class UserInterface {
                     addDrinkScreen(currentOrder);
                 }
                 case "3" -> {
-                    System.out.println("Add chips coming soon...");
+                    addChipsScreen(currentOrder);
                 }
                 case "4" -> {
                     System.out.println("Checkout coming soon...");
