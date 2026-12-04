@@ -43,7 +43,8 @@ public class UserInterface {
                 case "3" -> addChipsScreen(currentOrder);
                 case "4" -> {
                     checkOutScreen(currentOrder);
-                    ordering = false;
+                    if (currentOrder.getItemsOnOrder().size() > 0) {
+                    }
                 }
                 case "0" -> {
                     System.out.println("Order Canceled.");
