@@ -1,4 +1,4 @@
-🌮 Taquería El Sol
+# 🌮 Taquería El Sol
 
 An ordering app for a taco shop, built in Java. You can build your own taco, add drinks and chips & salsa, check out, and get a receipt saved for every order.
 
