@@ -1,5 +1,4 @@
 package com.pluralsight;
-
 import java.util.Scanner;
 
 public class UserInterface {
@@ -15,18 +14,12 @@ public class UserInterface {
             String choice = userInput.nextLine().trim(); // read their choice and trim removes extra space
 
             switch (choice) {
-                case "1" -> {
-                    orderScreen();
-                }
+                case "1" -> orderScreen();
                 case "0" -> {
                     System.out.println("Goodbye!");
                     running = false;
                 }
-                default -> {
-                    System.out.println("Invalid choice, try again.");
-                }
-
-
+                default -> System.out.println("Invalid choice, try again.");
             }
         }
     }
@@ -45,28 +38,18 @@ public class UserInterface {
             String orderChoice = userInput.nextLine().trim();
 
             switch (orderChoice) {
-                case "1" -> {
-                    addTacoScreen(currentOrder);
-                }
-                case "2" -> {
-                    addDrinkScreen(currentOrder);
-                }
-                case "3" -> {
-                    addChipsScreen(currentOrder);
-                }
+                case "1" -> addTacoScreen(currentOrder);
+                case "2" -> addDrinkScreen(currentOrder);
+                case "3" -> addChipsScreen(currentOrder);
                 case "4" -> {
-                    boolean confirmed = checkOutScreen(currentOrder);
-                    if (confirmed) {
-                        ordering = false;
-                    }
-                }
-                case "0" -> {
-                    System.out.println("Order canceled.");
+                    checkOutScreen(currentOrder);
                     ordering = false;
                 }
-                default -> {
-                    System.out.println("Invalid choice, try again.");
+                case "0" -> {
+                    System.out.println("Order Canceled.");
+                    ordering = false;
                 }
+                default -> System.out.println("Invalid choice, try again.");
             }
         }
     }
@@ -138,14 +121,17 @@ public class UserInterface {
         System.out.println("-------------------------------------------------------------------------------------");
 
         System.out.println("\n1) Confirm");
-        System.out.println("0) Go Back");
+        System.out.println("0) Cancel");
         System.out.print("Choose option: ");
         String checkoutChoice = userInput.nextLine().trim();
 
         if (checkoutChoice.equals("1")) {
             System.out.println("Order complete!");
+            ReceiptWriter receiptSaver = new ReceiptWriter();
+            receiptSaver.saveReceipt(currentOrder);
             return true;
         }
+        System.out.println("Order Canceled");
         return false;
     }
 
@@ -236,7 +222,7 @@ public class UserInterface {
                 default -> System.out.println("Invalid cheese choice.");
             }
             if (pickedCheese != null) {
-               boolean wantsExtraCheese = askYesNo("Extra " + pickedCheese + "?");
+                boolean wantsExtraCheese = askYesNo("Extra " + pickedCheese + "?");
                 newTaco.addCheese(pickedCheese, wantsExtraCheese);
                 System.out.println("Added " + pickedCheese);
             }
@@ -309,13 +295,12 @@ public class UserInterface {
 
         newTaco.setCoveredInSalsaAndQueso(askYesNo("\nCover in salsa and queso?"));
 
-
         currentOrder.addItem(newTaco);
         System.out.println("Add taco - $ " + newTaco.getPrice());
     }
 
     public boolean askYesNo(String question) {
-        System.out.print( question+ " (y/n): ");
+        System.out.print(question + " (y/n): ");
         String yesNoAnswer = userInput.nextLine().trim();
         return yesNoAnswer.equalsIgnoreCase("y");
     }
