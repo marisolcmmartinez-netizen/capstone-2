@@ -44,6 +44,7 @@ public class UserInterface {
                 case "4" -> {
                     checkOutScreen(currentOrder);
                     if (currentOrder.getItemsOnOrder().size() > 0) {
+                        ordering = false;
                     }
                 }
                 case "0" -> {
