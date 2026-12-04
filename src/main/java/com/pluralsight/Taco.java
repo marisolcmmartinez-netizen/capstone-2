@@ -111,15 +111,29 @@ public class Taco implements OrderItem {
 
     public String getDescription() {
         String details = tacoSize + " - " + shellChoice;
-        details += "\n Meats: " + chosenMeat;
-        details += "\n Extra meat: " + extraMeat;
-        details += "\n Cheese: " + chosenCheese;
-        details += "\n Extra cheese: " + extraCheese;
-        details += "\n Toppings: " + freeToppings;
-        details += "\n Sauce: " + chosenSauce;
-        if (coveredInSalsaAndQueso) {
-            details += "\n Cover in salsa and queso";
+
+        if (chosenMeat.size() > 0) {
+            details += "\n Meats: " + chosenMeat;
         }
+        if (extraMeat.size() > 0) {
+            details += "\n Extra meat: " + extraMeat;
+        }
+        if (chosenCheese.size() > 0) {
+            details += "\n Cheese: " + chosenCheese;
+        }
+        if (extraCheese.size() > 0) {
+            details += "\n Extra Cheese: " + extraCheese;
+        }
+        if (freeToppings.size() > 0) {
+            details += "\n Toppings: " + freeToppings;
+        }
+        if (chosenSauce.size() > 0) {
+            details += "\n Sauce: " + chosenSauce;
+        }
+        if (coveredInSalsaAndQueso) {
+            details += "\n Covered in salsa and queso";
+        }
+        details += "\n Taco total";
         return details;
     }
 }
