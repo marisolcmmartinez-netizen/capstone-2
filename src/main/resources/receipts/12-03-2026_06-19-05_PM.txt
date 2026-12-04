@@ -1,0 +1,4 @@
+==== Taqueria El Sol =====
+Date: 12/03/2026 06:19 PM
++ MEDIUM coke - $2.50
+TOTAL: $2.50
