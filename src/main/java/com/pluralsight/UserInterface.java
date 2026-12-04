@@ -1,4 +1,5 @@
 package com.pluralsight;
+
 import java.util.Scanner;
 
 public class UserInterface {
@@ -79,7 +80,7 @@ public class UserInterface {
 
         Drink newDrink = new Drink(drinkSize, drinkFlavor);
         currentOrder.addItem(newDrink);
-        System.out.println("Added: " + newDrink.getDescription() + " - $" + newDrink.getPrice());
+        System.out.printf("Added: %s - $%.2f%n", newDrink.getDescription(), newDrink.getPrice());
     }
 
     public void addChipsScreen(Order currentOrder) {
@@ -106,7 +107,7 @@ public class UserInterface {
         }
         ChipsAndSalsa newChips = new ChipsAndSalsa(pickedSalsa);
         currentOrder.addItem(newChips);
-        System.out.println("Added: " + newChips.getDescription() + " - $" + newChips.getPrice());
+        System.out.printf("Added: %s - $%.2f%n", newChips.getDescription(), newChips.getPrice());
     }
 
     public boolean checkOutScreen(Order currentOrder) {
@@ -124,7 +125,7 @@ public class UserInterface {
 
         System.out.println("\n1) Confirm");
         System.out.println("0) Cancel");
-        System.out.print("Choose option: ");
+        System.out.print("Choose an option: ");
         String checkoutChoice = userInput.nextLine().trim();
 
         if (checkoutChoice.equals("1")) {
@@ -138,7 +139,7 @@ public class UserInterface {
     }
 
     public void addTacoScreen(Order currentOrder) {
-        System.out.println("\n====== Add Taco =====");
+        System.out.println("\n====== Add Taco ======");
         System.out.println("1) Single Taco ($3.50)");
         System.out.println("2) 3 Taco Plate ($5.00)");
         System.out.println("3) Burrito ($8.50)");
@@ -244,7 +245,7 @@ public class UserInterface {
             System.out.println("10) Lime Wedges");
             System.out.println("11) Crema");
             System.out.println("0) Done with toppings");
-            System.out.print("Choose toppings(free): ");
+            System.out.print("Choose toppings (free): ");
             String toppingChoice = userInput.nextLine().trim();
 
             RegularToppings pickedToppings = null;
@@ -298,7 +299,7 @@ public class UserInterface {
         newTaco.setCoveredInSalsaAndQueso(askYesNo("\nCover in salsa and queso?"));
 
         currentOrder.addItem(newTaco);
-        System.out.println("Add taco - $ " + newTaco.getPrice());
+        System.out.printf("Added taco - $%.2f%n ",newTaco.getPrice());
     }
 
     public boolean askYesNo(String question) {
